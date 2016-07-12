@@ -1,5 +1,9 @@
-## Xcode
-#### Renaming a source code folder
+## Contents
+* [Xcode](#xcode)
+  * [Renaming a source code folder](#rename-source-folder)
+
+## <a name="xcode"></a>Xcode
+#### <a name="rename-source-folder"></a>Renaming a source code folder
 1. Close Xcode
 2. Rename the desired source code folder(s)
 3. Right click `*.xcodeproj` file and click `Show Package Contents`
