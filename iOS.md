@@ -1,1 +1,12 @@
-## iOS
+## Xcode
+#### Renaming a source code folder
+1. Close Xcode
+2. Rename the desired source code folder(s)
+3. Right click `*.xcodeproj` file and click `Show Package Contents`
+4. Open `project.pbxproj` in Xcode
+5. Find and replace the old folder(s) name with the new folder(s) name
+
+   ![example.png](http://i.imgur.com/ILIOqhg.png)
+6. Save
+7. Open Xcode
+8. If necessary, manually fix new folder(s) paths
