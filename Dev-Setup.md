@@ -1,5 +1,5 @@
 ## All
-* Fork and clone the Anglers' Log repository.
+* Fork and clone the Anglers' Log repository
 
 ## Xcode
 * Make sure [Cocoapods](https://guides.cocoapods.org/using/getting-started.html) is installed on your machine
