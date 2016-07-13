@@ -1,6 +1,14 @@
 ## Contents
+* [Setup](#setup)
 * [Xcode](#xcode)
   * [Renaming a source code folder](#rename-source-folder)
+
+## <a name="setup"></a>Setup
+* Fork and clone the Anglers' Log repository
+* Make sure [Cocoapods](https://guides.cocoapods.org/using/getting-started.html) is installed on your machine
+* Run `pod install` on the `anglers-log/ios/` directory
+* Open `AnglersLog.xcworkspace`
+* Build project
 
 ## <a name="xcode"></a>Xcode
 #### <a name="rename-source-folder"></a>Renaming a source code folder
