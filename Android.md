@@ -21,16 +21,19 @@
 
 # <a name="subclassing-user-define">Subclassing UserDefineObject
 ### <a name="subclassing-user-define-new-file">Subclass file
-* Add new properties as private instance variables (including getters/setters)
-* For complex subclasses, override and/or update the `getContentValues()` method to include the new properties
-* For complex subclasses, override and/or update the `toJson()` method to include the new properties
-* For complex subclasses, override and/or update the `toKeywordsString()` method to include the new properties
-* Make sure that the JSON importing constructor matches up with the JSON exporting method by adding new assertions to `JsonTest.java`
+* New private instance variables and mutators
+* For complex subclasses, override and/or update the 
+  * `getContentValues()` method to include the new properties
+  * `toJson()` method to include the new properties
+  * `toKeywordsString()` method to include the new properties
+* Make sure JSON importing and exporting work by adding new assertions to `JsonTest.java`
 * Add new properties to the cloning constructor
-  > Note that if a property is a subclass of UserDefineObject, the `ClassName(ClassName obj, keepId)` must be called with `keepId = true` in the object's cloning constructor
-* If the new `UserDefineObject` subclass has another `UserDefineObject` instance variable that is linked to a separate database table, create manipulation methods for that variable (see `PhotoUserDefineObject`). In this case, there is no need for private instance variables
-* The cloning constructor and `getContentValues()` should access the same number of properties, which should be equal to the object's declared instance variables
-* Be sure to include *all* constructor variations
+  > Note that if a property is a subclass of `UserDefineObject`, the `ClassName(ClassName obj, keepId)` must be called with `keepId = true` in the object's cloning constructor
+
+* If some data is of type `UserDefineObject` and linked to a separate database table, create manipulation methods for that data rather than create a new instance variable
+  * See [`PhotoUserDefineObject`](https://github.com/cohenadair/anglers-log/blob/master/android/app/src/main/java/com/cohenadair/anglerslog/model/user_defines/PhotoUserDefineObject.java) 
+* The cloning constructor and `getContentValues()` should manipulate the same number of properties
+* Be sure to include **all** constructor variations from [`UserDefineObject.java`](https://github.com/cohenadair/anglers-log/blob/master/android/app/src/main/java/com/cohenadair/anglerslog/model/user_defines/UserDefineObject.java)
 
 ### <a name="subclassing-user-define-backup">Backup
 * Add the `UserDefineObject(JSONObject jsonObject)` constructor for importing
@@ -45,8 +48,8 @@
 * Create or update a `Cursor` subclass for the new `UserDefineObject` subclasses
 * `LogbookSchema` requires a new table scheme
 * `LogbookHelper` requires new or updated table creation
-* If a new `UserDefineObject` subclass is created, add manipulation methods to `Logbook` (follow pattern from existing `UserDefineObject` subclasses)
-* If a new `UserDefineObject` has a one-to-many relationship (see below), add a `removeDatabaseProperties()` method that removes the `UserDefineObject` from the necessary tables (see `Catch.removeDatabaseProperties()`), and call this method in the `Logbook.remove*()` method
+* Add manipulation methods to `Logbook` (see [`Catch` methods](https://github.com/cohenadair/anglers-log/blob/master/android/app/src/main/java/com/cohenadair/anglerslog/model/Logbook.java#L273) as an example)
+* If there is a one-to-many relationship (see [below](#subclassing-user-define-relationships)), add a `removeDatabaseProperties()` (see [`Catch.removeDatabaseProperties()`](https://github.com/cohenadair/anglers-log/blob/master/android/app/src/main/java/com/cohenadair/anglerslog/model/user_defines/Catch.java#L578)), and call this method in the `Logbook.remove*()` method
 
 ### <a name="subclassing-user-define-relationships">A note about to-many relationships
 SQLite doesn't directly support storing an array in a single column.  For `UserDefineObject` subclasses that require a collection of some sort (i.e. `Catch` requires a collection of images and a collection of `FishingMethod` objects), a new table should be created and accessed by the `UserDefineObject`
