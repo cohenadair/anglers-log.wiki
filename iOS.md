@@ -30,14 +30,14 @@
     * [CMAStorageManager.h, .m](#core-data-adding-entity-storage)
     * [Notes](#core-data-adding-entity-notes)
 
-# <a name="setup"></a>Setup
+# <a name="setup">Setup
 * Fork and clone the Anglers' Log repository
 * Make sure [Cocoapods](https://guides.cocoapods.org/using/getting-started.html) is installed on your machine
 * Run `pod install` on the `anglers-log/ios/` directory
 * Open `AnglersLog.xcworkspace`
 * Build project
 
-# <a name="itunes-connect"></a>Uploading to iTunes Connect
+# <a name="itunes-connect">Uploading to iTunes Connect
 Once the built app is uploaded to iTunes Connect it can be distributed through TestFlight for beta testing, or through the App Store for full release.
 
 ### <a name="archive">Archive and validate
