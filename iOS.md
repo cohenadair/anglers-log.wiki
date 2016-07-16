@@ -1,4 +1,4 @@
-## Contents
+# Contents
 * [Setup](#setup)
 * [Uploading to iTunes Connect](#itunes-connect)
   * [Archive and validate](#archive)
@@ -24,15 +24,20 @@
     * [CMAJournal.m](#adding-user-defines-stats-journal)
   * [CMAJSONReader and CMAJSONWriter](#adding-user-defines-json)
 * [Core Data](#core-data)
+  * [Adding an entity](#core-data-adding-entity)
+    * [.xcdatamodel](#core-data-adding-entity-model)
+    * [CMAConstants.h, .m](#core-data-adding-entity-constants)
+    * [CMAStorageManager.h, .m](#core-data-adding-entity-storage)
+    * [Notes](#core-data-adding-entity-notes)
 
-## <a name="setup"></a>Setup
+# <a name="setup"></a>Setup
 * Fork and clone the Anglers' Log repository
 * Make sure [Cocoapods](https://guides.cocoapods.org/using/getting-started.html) is installed on your machine
 * Run `pod install` on the `anglers-log/ios/` directory
 * Open `AnglersLog.xcworkspace`
 * Build project
 
-## <a name="itunes-connect"></a>Uploading to iTunes Connect
+# <a name="itunes-connect"></a>Uploading to iTunes Connect
 Once the built app is uploaded to iTunes Connect it can be distributed through TestFlight for beta testing, or through the App Store for full release.
 
 ### <a name="archive">Archive and validate
@@ -55,7 +60,7 @@ Once the built app is uploaded to iTunes Connect it can be distributed through T
 2. _Submit_
 3. If no issues are found, continue to submit
 
-## <a name="test-flight"></a>TestFlight distribution
+# <a name="test-flight"></a>TestFlight distribution
 1. In iTunes Connect, click _Prereleases_
 2. Click the version number of the build you want to test
 3. Click _TestFlight_ and fill out the form
@@ -64,7 +69,7 @@ Once the built app is uploaded to iTunes Connect it can be distributed through T
   * Click _Submit for Beta App Review_
   * When approved, invite external testers
 
-## <a name="xcode"></a>Xcode
+# <a name="xcode"></a>Xcode
 ### <a name="rename-source-folder"></a>Renaming a source code folder
 1. Close Xcode
 2. Rename the desired source code folder(s)
@@ -77,7 +82,7 @@ Once the built app is uploaded to iTunes Connect it can be distributed through T
 7. Open Xcode
 8. If necessary, manually fix new folder(s) paths
 
-## <a name="adding-user-defines"></a>Adding user defines
+# <a name="adding-user-defines"></a>Adding user defines
 > Note that this is an annoying process and requires a lot of fine detail.  Code should be refactored in the future to make this process easier.
 
 ### <a name="adding-user-defines-core-data">Core Data stuff
@@ -102,7 +107,7 @@ See [Core Data](#core-data)
 
 ### <a name="adding-user-defines-entry-h">CMAEntry.h
 * Add a new property as applicable
-```objective-c
+```
 // single
 @property (strong, nonatomic)CMAWaterClarity *waterClarity;
 
@@ -154,4 +159,24 @@ See [Core Data](#core-data)
 * Handle the new user define in the importing and exporting methods for both the user define and the entry (if applicable)
 * For exporting, the entry should only hold the name of the user define, not the entire object
 
-## <a name="core-data">Core Data
+# <a name="core-data">Core Data
+### <a name="core-data-adding-entity">Adding an entity
+#### <a name="core-data-adding-entity-model">.xcdatamodel
+* Add an entity keeping the same naming conventions
+* Auto-generate the `NSManagedObject` file, or use an existing file as a template
+  * If the new entity is also a new user define, see [Adding user defines](#adding-user-defines)
+
+#### <a name="core-data-adding-entity-constants">CMAConstants.h, .m
+* Add a `CDE_` prefixed constant for the new entity
+
+#### <a name="core-data-adding-entity-storage">CMAStorageManager.h, .m
+* Add initializer for the new entity; use [existing methods](https://github.com/cohenadair/anglers-log/blob/master/ios/AnglersLog/ApplicationModel/CMAStorageManager.m#L408) as examples
+* Add debugging
+  * Method to the [debugging section](https://github.com/cohenadair/anglers-log/blob/master/ios/AnglersLog/ApplicationModel/CMAStorageManager.m#L310)
+  * Call the new method in `-debugCoreDataObjects:`
+
+#### <a name="core-data-adding-entity-notes">Notes
+* Anytime the entity’s initializer method is called, you _must_ delete it from core data if the user, for example, cancels an _Add Entry_ scene
+  * Use `-deleteManagedObject:` of `CMAStorageManager` singleton to delete core data objects that are no longer needed
+* When making relationship connects, only one end of the relationship needs to be set; the other is set automatically
+  * Example: Setting a `CMAImage`'s `entry` property will automatically add it to the `CMAEntry`'s images set
