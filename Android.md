@@ -50,7 +50,9 @@
 * `LogbookHelper` requires new or updated table creation
 * Add manipulation methods to `Logbook` (see [`Catch` methods](https://github.com/cohenadair/anglers-log/blob/master/android/app/src/main/java/com/cohenadair/anglerslog/model/Logbook.java#L273) as an example)
 * If there is a one-to-many relationship (see [below](#subclassing-user-define-relationships)), add a `removeDatabaseProperties()` (see [`Catch.removeDatabaseProperties()`](https://github.com/cohenadair/anglers-log/blob/master/android/app/src/main/java/com/cohenadair/anglerslog/model/user_defines/Catch.java#L578)), and call this method in the `Logbook.remove*()` method
-* If the new object has an associated photo(s), add it to `QueryHelper.queryPhotos()`. 
+* If the new object has an associated photo(s), 
+  * Add it to `QueryHelper.queryPhotos()`.
+  * Add it to `PhotoUtils.convertAllPngToJpg()`. This probably isn't necessary, but should be done for completeness. 
 
 ### <a name="subclassing-user-define-relationships">A note about to-many relationships
 SQLite doesn't directly support storing an array in a single column.  For `UserDefineObject` subclasses that require a collection of some sort (i.e. `Catch` requires a collection of images and a collection of `FishingMethod` objects), a new table should be created and accessed by the `UserDefineObject`
