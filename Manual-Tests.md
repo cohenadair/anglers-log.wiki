@@ -1,1 +1,0 @@
-A collection of test cases that can't be automated.
