@@ -5,7 +5,7 @@ Tests the different scenarios in which users are upgraded or downgraded to or fr
 iOS and Android
 
 ## Setup
-TBD
+Subscriptions are managed using RevenueCat. Their [instructions](https://docs.revenuecat.com/docs/sandbox) are clear and easy to follow for each platform.
 
 ## Test Cases
 #### Free to Pro
