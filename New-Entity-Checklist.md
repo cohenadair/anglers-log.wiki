@@ -15,7 +15,7 @@ A checklist and considerations when adding new entities.
 - If added property to Catch, update catchesSortedByTimestamp and filteredCatches
 - Legacy importing if entity exists in legacy app.
 - Add to stats feature, if applicable:
-    - As filter in _ChartPage (via Report.filters).
+    - As filter in _ChartPage (via CalculatedReport.filters).
     - As item in Overview report.
 - Add new mock for manager (mocks.dart); run ./gen_mocks.sh.
 - Add new mock manager to StubbedAppManager.
