@@ -21,4 +21,4 @@ A checklist and considerations when adding new entities.
 - Add new mock manager to StubbedAppManager.
 - Fix any broken tests.
 - Update existing tests where applicable.
-- Add new tests.
+- Add new tests (note: do pages last so individual widgets are already tested).
