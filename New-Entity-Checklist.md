@@ -1,4 +1,4 @@
-A checklist and considerations when adding new entities.
+A checklist and considerations when adding new entities or entity properties.
 
 - Local database changes. This usually means a new table.
 - Protobuf changes:
