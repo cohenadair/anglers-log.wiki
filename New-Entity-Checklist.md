@@ -3,22 +3,22 @@ A checklist and considerations when adding new entities.
 - Local database changes. This usually means a new table.
 - Protobuf changes:
     - New message type
-    - New message ID to applicable entities, such as angler_id being added to the Catch message.
+    - New message ID to applicable entities, such as angler_id being added to the `Catch` message.
 - More page row
 - New manager class:
-    - Initialize in AuthManager.
+    - Initialize in `AuthManager`.
 - Add/edit/delete functionality (save page, list page)
 - Add to applicable editable form(s), such as a new catch field.
-- Add to applicable save forms (i.e. SaveCatchPage, SaveReportPage).
-- Add to applicable entity pages (i.e. CatchPage).
-- Add to applicable entity matchesFilter method
-- If added property to Catch, update catchesSortedByTimestamp and filteredCatches
+- Add to applicable save forms (i.e. `SaveCatchPage`, `SaveReportPage`).
+- Add to applicable entity pages (i.e. `CatchPage`).
+- Add to applicable entity `matchesFilter` method
+- If added property to Catch, update `catchesSortedByTimestamp` and `filteredCatches`.
 - Legacy importing if entity exists in legacy app.
 - Add to stats feature, if applicable:
-    - As filter in _ChartPage (via CalculatedReport.filters).
-    - As item in Overview report.
-- Add new mock for manager (mocks.dart); run ./gen_mocks.sh.
-- Add new mock manager to StubbedAppManager.
+    - As filter in `_ChartPage` (via `CalculatedReport.filters`).
+    - As item in `OverviewReport`.
+- Add new mock for manager (`mocks.dart`); run `./gen_mocks.sh`.
+- Add new mock manager to `StubbedAppManager`.
 - Fix any broken tests.
 - Update existing tests where applicable.
 - Add new tests (note: do pages last so individual widgets are already tested).
