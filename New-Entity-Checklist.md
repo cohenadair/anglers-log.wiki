@@ -1,24 +1,24 @@
 A checklist and considerations when adding new entities or entity properties.
 
-- Local database changes. This usually means a new table.
-- Protobuf changes:
-    - New message type
-    - New message ID to applicable entities, such as angler_id being added to the `Catch` message.
-- More page row
-- New manager class:
-    - Initialize in `AuthManager`.
-- Add/edit/delete functionality (save page, list page)
-- Add to applicable editable form(s), such as a new catch field.
-- Add to applicable save forms (i.e. `SaveCatchPage`, `SaveReportPage`).
-- Add to applicable entity pages (i.e. `CatchPage`).
-- Add to applicable entity `matchesFilter` method
-- If added property to Catch, update `catchesSortedByTimestamp` and `filteredCatches`.
-- Legacy importing if entity exists in legacy app.
-- Add to stats feature, if applicable:
-    - As filter in `_ChartPage` (via `CalculatedReport.filters`).
-    - As item in `OverviewReport`.
-- Add new mock for manager (`mocks.dart`); run `./gen_mocks.sh`.
-- Add new mock manager to `StubbedAppManager`.
-- Fix any broken tests.
-- Update existing tests where applicable.
-- Add new tests (note: do pages last so individual widgets are already tested).
+- [x] Local database changes. This usually means a new table.
+- [x] Protobuf changes:
+    - [x] New message type
+    - [x] New message ID to applicable entities, such as angler_id being added to the Catch message.
+- [x] More page row
+- [x] New manager class:
+    - [x] Initialize in AuthManager.
+- [x] Add/edit/delete functionality (save page, list page)
+- [x] Add to applicable editable form(s), such as a new catch field.
+- [x] Add to applicable save forms (i.e. SaveCatchPage, SaveReportPage).
+- [x] Add to applicable entity pages (i.e. CatchPage).
+- [x] Add to applicable entity matchesFilter method
+- [x] If added property to Catch, update catchesSortedByTimestamp and filteredCatches.
+- [x] Legacy importing if entity exists in legacy app.
+- [x] Add to stats feature, if applicable:
+    - [x] As filter in _ChartPage (via CalculatedReport.filters).
+    - [x] As item in OverviewReport.
+- [x] Add new mock for manager (mocks.dart); run ./gen_mocks.sh.
+- [x] Add new mock manager to StubbedAppManager.
+- [x] Fix any broken tests.
+- [x] Update existing tests where applicable.
+- [x] Add new tests (note: do pages last so individual widgets are already tested).
