@@ -1,6 +1,6 @@
 # Wikis
-* [[Android|Android]]
-* [[iOS|iOS]]
+* [[Android 1.x|Android]]
+* [[iOS 1.x|iOS]]
 * [[Web|Web]]
 
 # About
