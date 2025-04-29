@@ -1,7 +1,6 @@
 # Wikis
 * [[Android 1.x|Android 1.x]]
 * [[iOS 1.x|iOS 1.x]]
-* [[Web|Web]]
 
 # About
 Anglers' Log is a mobile application that allows users to track, analyze, and share their catches in the sport of fishing.
